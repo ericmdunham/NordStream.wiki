@@ -4,9 +4,9 @@ This repository contains code to model the 2022 Nord Stream pipeline events and 
 
 ## Dependencies
 
-**Seismic data**: Seismic data are available [here](url).
+**Seismic data**: Seismic data are available [here](https://doi.org/10.18159/NordStreamV1).
 
-**Green’s functions**: Green's functions, computed using pyrocko, are available [here](url).
+**Green’s functions**: Green's functions, computed using pyrocko, are available [here](url). The steps used to generate these Green's functions are provided in [[Green's function instructions]].
 
 **miniseed file reader**: The seismic data and Green's functions are in the miniseed file format. These files are read using `rdmseed.m` from this [repository](https://github.com/IPGP/mseed-lib) or from [here](https://www.mathworks.com/matlabcentral/fileexchange/28803-rdmseed-and-mkmseed-read-and-write-miniseed-files).
 
@@ -52,3 +52,15 @@ This repository contains code to model the 2022 Nord Stream pipeline events and 
 * `loadGF.m` and `loadGF_pyrocko.m' are used to load the Green's functions.
 * `loadSeismicData.m` loads the seismic data. `loadStations.m` loads station information.
 * There are a few other helper functions for things like windowing, Fourier transforms of real-valued time series, and computing the envelope of a seismogram.
+
+***
+
+## Author
+
+Eric M. Dunham (edunham@stanford.edu), Department of Geophysics, Stanford University
+
+## Publication
+
+This code was used in the following publication:
+
+Lund, B., Dunham, E. M., Steinberg, A., Köhler, A., Alvizuri, C., Hupe, P., Dahl-Jensen, T., Heimann, S., Eggertsson, G., Roth, M., Schmidt, P., Shomali, H., Larsen, T., Rinds, N., Voss, P., Dando, B., Goertz-Allmann, B., Schweitzer, J., Ceranna, L., Gestermann, N., Plenefisch, T., Weidle, C., Seismic investigation of the 2022 Nord Stream pipeline sabotage, submitted.
