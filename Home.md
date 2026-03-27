@@ -6,7 +6,7 @@ This repository contains code to model the 2022 Nord Stream pipeline events and 
 
 **Seismic data**: Seismic data are available [here](https://doi.org/10.18159/NordStreamV1).
 
-**Green’s functions**: Green's functions, computed using pyrocko, are available [here](url). The steps used to generate these Green's functions are provided in `GreensFunctionInstructions.txt`.
+**Green’s functions**: Green's functions, computed using pyrocko, are available [here](url). The steps used to generate these Green's functions are provided in `GreensFunctions/GreensFunctionInstructions.txt`.
 
 **miniseed file reader**: The seismic data and Green's functions are in the miniseed file format. These files are read using `rdmseed.m` from this [repository](https://github.com/IPGP/mseed-lib) or from [here](https://www.mathworks.com/matlabcentral/fileexchange/28803-rdmseed-and-mkmseed-read-and-write-miniseed-files).
 
