@@ -22,7 +22,7 @@ This repository contains code to model the 2022 Nord Stream pipeline events and 
 ### Validation on underwater explosions
 
 1. Run `runValidation.m` to run the model and store results in `.mat` files in `validation`.
-2. Run `plotValidation.m` to load results from `.mat` files in `validation` and make plots, which are stored in `validationPlots`.
+2. Run `plotValidation.m` to load results from `.mat` files in `validation` and make plots, which are stored in `validationPlots`. Disable saving of plots (but they will still appear in figure windows) by setting `savePlot = false` at the top of the script.
 
 ### Source depth affects seismic amplitude – yield relationships
 
@@ -35,7 +35,7 @@ This repository contains code to model the 2022 Nord Stream pipeline events and 
 
 ### Nord Stream events
 
-1. Run `runCompareMassAll.m` to run the model and make plots for the SE event and NE events at three different leak locations. It first calls `runCompareMass.m` to run the model and store results in `.mat` files in `compareMass`. Then it calls `plotCompareMass.m` to load results from `.mat` files and make plots, which are stored in `compareMassFigures`. The `plotCompareMass.m` script calls `plotCompareMassSolution.m` to plot the bubble solution and `plotCompareMassSeismograms.m` to plot seismograms and spectra.
+1. Run `runCompareMassAll.m` to run the model and make plots for the SE event and NE events at three different leak locations. It first calls `runCompareMass.m` to run the model and store results in `.mat` files in `compareMass`. Then it calls `plotCompareMass.m` to load results from `.mat` files and make plots, which are stored in `compareMassFigures`. The `plotCompareMass.m` script calls `plotCompareMassSolution.m` to plot the bubble solution and `plotCompareMassSeismograms.m` to plot seismograms and spectra. Disable saving of plots (but they will still appear in figure windows) by setting `savePlot = false` at the top of the `runCompareMassAll.m` script.
 2. Run `plotCompareMassWithWithoutGasDischarge.m` to load results from `.mat` files in `compareMass` and make plots comparing seismograms and spectra from models with and without gas discharge. These are stored in `compareMassFigures`.
 3. Step 1, which calls `plotCompareMass.m`, only produces seismograms for a single event. This is sufficient for Nord Stream SE, but Nord Stream NE was comprised of at least three events at different locations. Run `plotNorthSeismograms.m` to load results from `.mat` files in `compareMass`, use superposition to create seismograms from multiple events, and make plots, which are stored in `compareMassFigures`.
 
@@ -48,7 +48,7 @@ This repository contains code to model the 2022 Nord Stream pipeline events and 
 ### More information on the code
 
 * `NordStream.m` is the class containing the modeling parameters and functions.
-* `runModel.m` is the function that initializes the class, runs the model, and convolves the moment rate with the Green's functions to generate synthetic seismograms. This is done for one set of parameters. This function is called by 
+* `runModel.m` is the function that initializes the class, runs the model (for explosions only, explosions with gas discharge, and gas discharge only), and convolves the moment rate with the Green's functions to generate synthetic seismograms. This is done for one set of parameters. This function is called by `runCompareMass.m`, `runValidation.m`, and `runBC.m`, for example.
 * `loadGF.m` and `loadGF_pyrocko.m' are used to load the Green's functions.
 * `loadSeismicData.m` loads the seismic data. `loadStations.m` loads station information.
-* There are a few other helper functions for things like windowing, Fourier transforms, and computing the envelope of a seismogram.
+* There are a few other helper functions for things like windowing, Fourier transforms of real-valued time series, and computing the envelope of a seismogram.
