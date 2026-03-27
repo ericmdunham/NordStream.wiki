@@ -8,13 +8,13 @@ This repository contains code to model the 2022 Nord Stream pipeline events and 
 
 **Green’s functions**: Green's functions, computed using pyrocko, are available [here](url).
 
-**miniseed file reader**: The seismic data and Green's functions are in the miniseed file format. These files are read using `rdmseed.m` from this [repository](url).
+**miniseed file reader**: The seismic data and Green's functions are in the miniseed file format. These files are read using `rdmseed.m` from this [repository](https://github.com/IPGP/mseed-lib) or from [here](https://www.mathworks.com/matlabcentral/fileexchange/28803-rdmseed-and-mkmseed-read-and-write-miniseed-files).
 
 ## Installation
 
 1. Clone this repository.
 2. Download the seismic data. Copy (or link) the files to `seismicData`.
-3. Place miniseed file reader `rdmseed.m` in the main project folder.
+3. Copy miniseed file reader `rdmseed.m` in the main project folder (or add the folder containing the file to your MATLAB path).
 4. Download the Green's functions. Copy (or link) the files to `GreensFunctions`.
 
 ## Modeling
@@ -26,7 +26,7 @@ This repository contains code to model the 2022 Nord Stream pipeline events and 
 
 ### Source depth affects seismic amplitude – yield relationships
 
-1. Run `runVaryDepthExplosion.m` which will run the model for an explosion at different depths and make plots of the results.
+1. Run `runVaryDepthExplosion.m` to run the model for an explosion at different depths and make plots of the results.
 
 ### Validation on Balticconnector pipeline rupture event
 
